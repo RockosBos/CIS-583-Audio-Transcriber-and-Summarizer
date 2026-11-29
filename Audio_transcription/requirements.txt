@@ -1,0 +1,8 @@
+# torch and torchaudio are preinstalled on Colab; install them separately elsewhere.
+datasets
+jiwer
+sentencepiece
+tqdm
+# Whisper fine-tuning only
+transformers
+accelerate
