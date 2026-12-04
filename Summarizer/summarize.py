@@ -11,7 +11,7 @@ model = AutoModelForSeq2SeqLM.from_pretrained(config.MODEL_DIR).to(device).eval(
 BULLET = "<extra_id_0>"
 
 def summarize_chunk(text):
-    x = tok("list key points: " + text, max_length=config.MAX_IN, truncation=True,
+    x = tok("list key points, if possible provide a point for every two hundred characters in the input text: " + text, max_length=config.MAX_IN, truncation=True,
             return_tensors="pt").to(device)
     with torch.no_grad():
         out = model.generate(**x, max_length=config.MAX_OUT, num_beams=4,
