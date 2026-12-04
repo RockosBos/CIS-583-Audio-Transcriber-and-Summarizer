@@ -1,2 +1,3 @@
-- Harlow Public Library unveils free online archive of century-old local newspapers .
-- 200,000 pages of local newspapers dating back to 1891 digitized .
+- The archive contains more than 200,000 pages of local newspapers dating back to 1891 .
+- Staff and volunteers scanned each page, and software converted images into text for search by name, date, or keyword.
+- The project took three years to complete .

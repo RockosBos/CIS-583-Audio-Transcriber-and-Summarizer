@@ -1,2 +1,2 @@
-- Lincoln High School beats 48 other schools in state robotics championship .
-- Lincoln's self-correcting arm scored 412, nearly 60 points ahead of Westfield Academy .
+- Lincoln High School beat 48 other schools with robot that could correct its own mistakes .
+- Judges scored teams on speed, accuracy, and how well robots recovered when something went wrong .

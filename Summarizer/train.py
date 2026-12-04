@@ -14,7 +14,7 @@ train_data = ds["train"].select(range(config.TRAIN_SAMPLES))
 BULLET = "<extra_id_0>"
 
 def collate(batch):
-    src = ["list key points: " + b["article"] for b in batch]
+    src = ["list key points, if possible provide a point for every two hundred characters in the input text: " + b["article"] for b in batch]
     tgt = [BULLET + " " + f" {BULLET} ".join(b["highlights"].split("\n")) for b in batch]
     x = tok(src, max_length=config.MAX_IN, truncation=True, padding=True, return_tensors="pt")
     y = tok(tgt, max_length=config.MAX_OUT, truncation=True, padding=True, return_tensors="pt")
