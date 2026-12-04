@@ -1,0 +1,13 @@
+Lincoln High Team Wins State Robotics Title With Self-Correcting Arm
+
+COLUMBIA FALLS — A team of eleven students from Lincoln High School took first place at the state robotics championship on Saturday, beating 48 other schools with a robot that could correct its own mistakes mid-match.
+
+The competition, held at the Columbia Falls convention center, required each team's robot to pick up foam blocks, stack them in patterns, and place them on scoring platforms of varying heights within two and a half minutes. Judges scored teams on speed, accuracy, and how well their robots recovered when something went wrong.
+
+Lincoln's entry, nicknamed "Patch," used a camera and a small onboard computer to check each block's position after it was placed. If a block was crooked or had slipped, the robot's arm would reach back and fix it before moving on. In the final round, the machine corrected three misplaced blocks and finished with a score of 412, nearly 60 points ahead of the runner-up, Westfield Academy.
+
+Team captain Maya Torres, a senior, said the self-correcting feature came out of a failure earlier in the season. "At our first regional event, our robot kept dropping blocks and we lost badly," she said. "We spent the next two months rebuilding the arm and teaching it to look at what it just did. It was frustrating, but it ended up being the thing that won us the title."
+
+The team's faculty adviser, physics teacher Daniel Brooks, said the students did nearly all of the design and programming themselves. The group met four afternoons a week and often stayed late on weekends, working in a converted storage room with donated tools. A local machine shop supplied the aluminum parts at cost, and a community fundraiser covered travel expenses.
+
+The victory earns Lincoln a spot at the national championship in Houston this April. The team said it needs to raise another $9,000 to cover flights and lodging, and a donation page will be set up this week. In the meantime, members plan to spend the coming weeks improving the robot's speed, which they identified as its main weakness against the strongest national teams.
