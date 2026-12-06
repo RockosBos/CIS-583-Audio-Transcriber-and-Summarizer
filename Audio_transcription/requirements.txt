@@ -6,3 +6,9 @@ tqdm
 # Whisper fine-tuning only
 transformers
 accelerate
+# Summary evaluation only
+sentence-transformers
+bert-score
+rouge-score
+pandas
+matplotlib
