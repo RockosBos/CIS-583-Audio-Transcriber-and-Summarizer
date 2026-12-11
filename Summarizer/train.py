@@ -3,6 +3,8 @@ from torch.utils.data import DataLoader
 from datasets import load_dataset
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 import config
+import random
+import re
 
 device = "cuda"
 tok = AutoTokenizer.from_pretrained(config.BASE_MODEL)
@@ -11,10 +13,33 @@ model = AutoModelForSeq2SeqLM.from_pretrained(config.BASE_MODEL).to(device)
 ds = load_dataset("abisee/cnn_dailymail", "3.0.0")
 train_data = ds["train"].select(range(config.TRAIN_SAMPLES))
 
+FILLER_WORDS = ["um", "uh", "um,", "uh,", "you know,", "like,", "I mean,", "so,", "well,"]
+
+def add_disfluencies(text, p=0.07):
+    out = []
+    for w in text.split():
+        r = random.random()
+        if r < p:
+            out.append(random.choice(FILLER_WORDS))       # filler
+        elif r < p + 0.02:
+            out.append(w)                                 # stutter / repeat
+        elif r < p + 0.035 and len(w) > 3:
+            out.append(w[: len(w) // 2] + "-")            # false start
+        out.append(w)
+    text = " ".join(out)
+    if random.random() < 0.5:                             # transcripts often lack punctuation/case
+        text = re.sub(r"[.,!?;:]", "", text).lower()
+    return text
+
 BULLET = "<extra_id_0>"
 
 def collate(batch):
-    src = ["list key points, if possible provide a point for every two hundred characters in the input text: " + b["article"] for b in batch]
+    src = []
+    for b in batch:
+        article = b["article"]
+        if random.random() < 0.7:
+            article = add_disfluencies(article)
+        src.append("list key points, if possible provide a point for every two hundred characters in the input text: " + article)
     tgt = [BULLET + " " + f" {BULLET} ".join(b["highlights"].split("\n")) for b in batch]
     x = tok(src, max_length=config.MAX_IN, truncation=True, padding=True, return_tensors="pt")
     y = tok(tgt, max_length=config.MAX_OUT, truncation=True, padding=True, return_tensors="pt")

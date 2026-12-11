@@ -1,2 +1,2 @@
-- Lincoln High School beat 48 other schools with robot that could correct its own mistakes .
-- Judges scored teams on speed, accuracy, and how well robots recovered when something went wrong .
+- Lincoln High School wins state robotics championship with self-correcting arm .
+- Judges scored teams on speed, accuracy, and how well their robots recovered .
