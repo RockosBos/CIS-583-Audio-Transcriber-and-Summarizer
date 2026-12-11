@@ -2,7 +2,7 @@ import argparse, sys, torch
 from pathlib import Path
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
 import config
-from utils import chunk_text
+from utils import chunk_text, clean_transcript
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
 tok = AutoTokenizer.from_pretrained(config.MODEL_DIR)
@@ -21,6 +21,7 @@ def summarize_chunk(text):
     return [p.strip() for p in raw.split(BULLET) if p.strip()]
 
 def summarize(text):
+    text = clean_transcript(text)
     seen, bullets = set(), []
     for chunk in chunk_text(text, tok):
         for b in summarize_chunk(chunk):
