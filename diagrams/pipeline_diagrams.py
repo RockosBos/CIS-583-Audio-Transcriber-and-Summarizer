@@ -11,28 +11,23 @@ def summarizer_diagram() -> Diagram:
     d = Diagram("Summarizer: T5-base fine-tuned to list key points")
     front_end(
         d,
-        [("Transcript", 22, True), ("~250-word", 17, False), ("window", 17, False)],
-        [("Prompt + cleanup", 20, True), ("lowercase, keep \"I\"", 17, False),
-         ("prepend \"list key", 17, False), ("points ...\" prompt", 17, False)],
-        [("Tokenizer", 21, True), ("SentencePiece", 17, False), ("32,128 tokens", 17, False),
-         ("max 512 input", 17, False), ("tokens", 17, False)],
+        [("Transcript", 22, True), ("~250 words", 17, False)],
+        [("Key-point prompt", 20, True), ("added in front", 17, False)],
+        [("Tokenizer", 21, True), ("splits the text", 17, False), ("into tokens", 17, False)],
         stem_colors=INPUT,
     )
-    d.stack(730, 205, 330, 420, ENCODER, "T5 encoder", "x 12 blocks, d = 768",
-            ["RMS LayerNorm", "Self-attention (12 heads)", "RMS LayerNorm", "Feed-forward (3072)"])
+    d.stack(730, 205, 330, 420, ENCODER, "T5 encoder", "x 12 blocks",
+            ["LayerNorm", "Multi-head self-attention", "LayerNorm", "Feed-forward"])
 
-    d.stack(1120, 250, 260, 440, DECODER, "T5 decoder", "x 12 blocks, d = 768",
-            ["Masked self-attention", "Cross-attention", "Feed-forward (3072)"], layer_height=54, gap=16)
+    d.stack(1120, 250, 260, 440, DECODER, "T5 decoder", "x 12 layers",
+            ["Masked self-attention", "Cross-attention", "Feed-forward"], layer_height=54, gap=16)
     d.arrow(1060, 442, 1144, 442)
-    d.box(1420, 380, 150, 210, OUTPUT, [("Key-point", 19, True), ("bullets", 19, True),
-                                        ("32,128-token", 16, False), ("softmax, split", 16, False),
-                                        ("at <extra_id_0>", 16, False)])
+    d.box(1420, 380, 150, 210, OUTPUT, [("Key-point", 19, True), ("bullets", 19, True)])
     d.arrow(1380, 485, 1420, 485)
-    d.box(1120, 735, 260, 62, INPUT, [("<pad> + previous tokens", 17, False)], radius=8)
+    d.box(1120, 735, 260, 62, INPUT, [("Previous tokens", 17, False)], radius=8)
     d.arrow(1250, 735, 1250, 690)
 
-    d.footer("220M parameters  |  Fine-tuned on 10k CNN/DailyMail articles, 3 epochs  |  "
-             "Beam search (4 beams), up to 128 output tokens")
+    d.footer("220M parameters  |  Fine-tuned on 10,000 CNN/DailyMail articles to list key points")
     return d
 
 
